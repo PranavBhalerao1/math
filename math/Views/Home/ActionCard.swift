@@ -50,13 +50,14 @@ struct ActionCard: View {
             }
             .padding(16)
             .frame(maxWidth: .infinity, minHeight: 176, alignment: .topLeading)
-            .background(
-                ZStack {
-                    Theme.panel
-                    RadialGradient(colors: [tint.opacity(0.18), .clear], center: .topTrailing, startRadius: 4, endRadius: 220)
-                },
-                in: RoundedRectangle(cornerRadius: 24, style: .continuous)
-            )
+            .background {
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .fill(Theme.panel)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 24, style: .continuous)
+                            .fill(RadialGradient(colors: [tint.opacity(0.18), .clear], center: .topTrailing, startRadius: 4, endRadius: 220))
+                    }
+            }
             .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.border, lineWidth: 1))
         }
         .buttonStyle(.plain)

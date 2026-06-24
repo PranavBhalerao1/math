@@ -53,7 +53,7 @@ enum OptiverGenerator {
         .conversionMissing: CategoryPlan(weight: 0.15, target: 12, min: 10, max: 14)
     ]
 
-    private static func plan(_ category: TemplateCategory) -> CategoryPlan {
+    static func plan(_ category: TemplateCategory) -> CategoryPlan {
         categoryPlan[category] ?? CategoryPlan(weight: 0.2, target: 16, min: 14, max: 18)
     }
 
@@ -72,7 +72,7 @@ enum OptiverGenerator {
         case fraction(Fraction)
     }
 
-    private static func matches(_ text: String, _ pattern: String) -> Bool {
+    static func matches(_ text: String, _ pattern: String) -> Bool {
         text.range(of: pattern, options: .regularExpression) != nil
     }
 
@@ -175,7 +175,7 @@ enum OptiverGenerator {
     }
 
     /// Mirrors `selectDistractors`.
-    private static func selectDistractors(_ correctAnswer: String, _ candidates: [String], _ rng: SeededRNG) -> [String] {
+    static func selectDistractors(_ correctAnswer: String, _ candidates: [String], _ rng: SeededRNG) -> [String] {
         // [...new Set([...candidates, ...fallback])].filter(!= correct)
         var seen = Set<String>()
         var deduped: [String] = []
@@ -223,7 +223,7 @@ enum OptiverGenerator {
     }
 
     /// Mirrors `buildChoices`.
-    private static func buildChoices(_ correctAnswer: String, _ distractors: [String], _ correctIndex: Int, _ rng: SeededRNG) -> [String] {
+    static func buildChoices(_ correctAnswer: String, _ distractors: [String], _ correctIndex: Int, _ rng: SeededRNG) -> [String] {
         precondition(distractors.count >= 3, "buildChoices requires at least 3 distractors.")
         let shuffledDistractors = Array(rng.shuffle(distractors).prefix(3))
         var choices = [String](repeating: "", count: 4)
@@ -242,7 +242,7 @@ enum OptiverGenerator {
     // MARK: Digit-wise slips
 
     /// Mirrors `additionWithoutCarry`.
-    private static func additionWithoutCarry(_ a: Int, _ b: Int) -> Int {
+    static func additionWithoutCarry(_ a: Int, _ b: Int) -> Int {
         var x = a, y = b, place = 1, result = 0
         while x > 0 || y > 0 {
             let da = x % 10
@@ -256,7 +256,7 @@ enum OptiverGenerator {
     }
 
     /// Mirrors `subtractionWithoutBorrow`.
-    private static func subtractionWithoutBorrow(_ a: Int, _ b: Int) -> Int {
+    static func subtractionWithoutBorrow(_ a: Int, _ b: Int) -> Int {
         var x = a, y = b, place = 1, result = 0
         while x > 0 || y > 0 {
             let da = x % 10
@@ -271,7 +271,7 @@ enum OptiverGenerator {
     }
 
     /// Mirrors `rangeForDifficulty`.
-    private static func rangeFor(_ difficulty: OptiverDifficulty, _ easy: (Int, Int), _ medium: (Int, Int), _ hard: (Int, Int)) -> (Int, Int) {
+    static func rangeFor(_ difficulty: OptiverDifficulty, _ easy: (Int, Int), _ medium: (Int, Int), _ hard: (Int, Int)) -> (Int, Int) {
         switch difficulty {
         case .easy: return easy
         case .medium: return medium
