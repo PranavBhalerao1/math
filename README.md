@@ -1,59 +1,99 @@
 # math (iOS)
 
-A native **SwiftUI** mental-math app — a timed arithmetic trainer aimed at
-quant-finance interview prep (including the Optiver "80 in 8" benchmark).
+A native SwiftUI mental-math trainer for iPhone and iPad, built for fast arithmetic practice and quant interview prep, including the Optiver-style “80 in 8” benchmark.
 
-Targets **iOS 17+**, built entirely in SwiftUI with the MVVM pattern, SwiftData
-persistence, and `@Observable` view models.
+Built with SwiftUI, MVVM, SwiftData, and modern iOS APIs.
 
-## Open & run
+## Features
 
-1. Open `math.xcodeproj` in **Xcode 16** (the project uses a
-   file-system–synchronized group, so every file under `math/` is compiled
-   automatically — no manual target membership needed).
-2. Select the **math** scheme and an iOS 17+ simulator.
-3. Build & run (⌘R).
+- Timed arithmetic drills across addition, subtraction, multiplication, and division
+- Mixed practice mode with configurable operation ranges
+- Optiver-style 80-in-8 practice with deterministic generation
+- Progress tracking and milestone unlocks
+- Native custom numpad with hardware keyboard support
+- Haptics, sound feedback, animations, and adaptive layouts
+- Light mode, dark mode, Dynamic Type, and landscape quiz support
+
+## Tech Stack
+
+- Swift
+- SwiftUI
+- MVVM
+- SwiftData
+- `@Observable`
+- Xcode 16
+- iOS 17+
+
+## Getting Started
+
+1. Open `math.xcodeproj` in Xcode 16.
+2. Select the `math` scheme.
+3. Choose an iOS 17+ simulator or device.
+4. Press `⌘R` to build and run.
+
+## Project Structure
+
+| Layer | Responsibility |
+|---|---|
+| App | `MathApp` configures the SwiftData `ModelContainer` and injects shared app state. |
+| State | `AppState` manages preferences, shared settings, and persistence helpers. |
+| Models | Includes value types for drills, milestones, configs, and SwiftData models for saved progress. |
+| Services | Powers generation logic, deterministic Optiver practice, haptics, and sound. |
+| ViewModels | Handles quiz flow, setup state, scoring, and results logic. |
+| Views | Includes Home, Quiz, Results, Progress, Settings, and shared UI components. |
 
 ## Architecture
 
-| Layer | Detail |
-|---|---|
-| **App** | `MathApp` wires the SwiftData `ModelContainer` and injects `AppState` via `.environment`. |
-| **State** | `AppState` (shared singleton) holds preferences (UserDefaults) and persistence helpers. Ephemeral quiz state lives only in the per-screen view models. |
-| **Models** | Value types (`GeneratedProblem`, `DrillMilestone`, `Milestone`, `OptiverQuestion`, practice configs) + SwiftData `@Model`s (`SessionRecord`, `MilestoneCompletion`). |
-| **Services** | The math engine: `ProblemGenerator`, `Addition/Subtraction/Division/MultiplicationPractice`, the deterministic `OptiverGenerator` (+ `SeededRNG`), plus `HapticService` and `SoundService`. |
-| **ViewModels** | `DrillViewModel` (the core drill loop), `OptiverViewModel`, and one setup VM per mode. |
-| **Views** | `Home`, `Quiz`, `Results`, `Progress`, `Settings`, and `Shared` components/theme. |
+The app follows an MVVM structure with SwiftUI-first patterns:
 
-## What was ported
+- **Views** render the UI and bind to observable state
+- **ViewModels** manage screen-specific behavior and drill flow
+- **Services** contain generation, audio, and feedback logic
+- **Models** represent persisted and in-memory domain data
+- **AppState** provides shared preferences and cross-screen state
 
-Every generator and game rule is ported 1:1 from the web `lib/` and
-`components/`:
+SwiftData is used for persistence, while transient quiz and session state stays in per-screen view models.
 
-- All four basic operations + the six addition subtypes, four subtraction
-  subtypes, five division subtypes, and table-based multiplication.
-- The mixed drill (single-op vs. blended) with per-op ranges.
-- The full deterministic **Optiver 80-in-8** generator: seeded RNG, the
-  category constraint solver, the scripted difficulty curve, plausibility-ranked
-  distractors, and balanced answer positions.
-- The exact scoring rule (`|parsed − answer| < 0.0001`), per-question cutoff,
-  auto-advance, and results breakdown.
-- The 339-entry milestone catalogue and Optiver badge derivation.
+## Practice Modes
 
-## Native enhancements (over the web app)
+The app includes:
 
-- Custom SwiftUI numpad (no system keyboard) with `@FocusState` + `.onKeyPress`
-  hardware-keyboard capture.
-- Haptics for correct / wrong / streak / timeout / completion.
-- Synthesized tone feedback (`AVAudioEngine`, `.ambient` category → respects the
-  silent switch). No binary audio assets are committed.
-- Animated score counters, a `Circle`+`.trim` timer ring, a green-flash +
-  spring checkmark on correct, a `.keyframeAnimator` shake on wrong, and a
-  `TimelineView` confetti burst on completion.
-- Landscape layout for the quiz (numpad moves to the side), Dynamic Type, and
-  full dark/light mode.
-- **Real** persistence with SwiftData (the web app only ever kept session state
-  in memory), powering the Progress and Statistics screens.
+- Four core operations: addition, subtraction, multiplication, and division
+- Multiple subtypes per operation for more targeted practice
+- Mixed drills with single-operation or blended modes
+- Deterministic Optiver-style sessions with seeded generation
+- Detailed result breakdowns and milestone progress
 
-See per-file `// NOTE:` comments for any place a web behaviour was adapted to a
-native equivalent.
+## Native iOS Improvements
+
+Compared with the original web implementation, this app includes several native enhancements:
+
+- Custom SwiftUI numpad instead of the system keyboard
+- Hardware keyboard support via `@FocusState` and `.onKeyPress`
+- Haptic feedback for correct answers, mistakes, streaks, timeouts, and completion
+- Generated audio feedback using `AVAudioEngine`
+- Animated score counters, timer ring, answer feedback, shake effects, and celebration effects
+- Full SwiftData-backed persistence for progress and statistics
+- Better layout adaptation for iPhone, iPad, portrait, and landscape
+
+## Notes
+
+- Targets iOS 17 and later
+- Built entirely in SwiftUI
+- Uses a file-system-synchronized group in Xcode, so files under `math/` are compiled automatically
+
+## Roadmap
+
+- More drill presets
+- More detailed analytics
+- Exportable performance history
+- Leaderboards or benchmark comparison
+- Additional interview-specific training modes
+
+## Contributing
+
+Issues and pull requests are welcome. For major changes, please open an issue first to discuss the proposed update.
+
+## License
+
+Add your preferred license here, such as MIT.
